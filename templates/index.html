@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>MetaDrugStore</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h2>Category</h2>
+            <a href="/category/진통제">진통제</a>
+            <a href="/category/소화제">소화제</a>
+            <a href="/category/해열진통제">해열진통제</a>
+            <a href="/category/감기약">감기약</a>
+            <a href="/category/화상치료제">화상치료제</a>
+            <a href="/category/상처치료제">상처치료제</a>
+            <a href="/category/기타">기타</a>
+        </div>
+        <div class="content">
+            <div class="search-bar">
+                <form action="/search" method="get">
+                    <input type="text" name="query" placeholder="무엇을 검색하시겠습니까?">
+                    <button type="submit">
+                        <img src="{{ url_for('static', filename='search-icon.png') }}" alt="검색">
+                    </button>
+                </form>
+            </div>
+            <div class="instruction">
+                <h1>당신이 찾고 싶은 안전상비의약품을 검색해보세요!</h1>
+                <h1>                                   </h1>
+                <h1>                                   </h1>
+                <h1>                                   </h1>
+                <p>search what you're looking for and search simply!</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>검색 결과</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="navigation-buttons">
+                <button onclick="history.back()">
+                    <img src="{{ url_for('static', filename='back-icon.png') }}" alt="뒤로 가기">
+                </button>
+                <button onclick="location.href='/'">
+                    <img src="{{ url_for('static', filename='home-icon.png') }}" alt="홈으로 가기">
+                </button>
+            </div>
+            <h2>Category</h2>
+            <a href="/category/진통제">진통제</a>
+            <a href="/category/소화제">소화제</a>
+            <a href="/category/해열진통제">해열진통제</a>
+            <a href="/category/감기약">감기약</a>
+            <a href="/category/화상치료제">화상치료제</a>
+            <a href="/category/상처치료제">상처치료제</a>
+            <a href="/category/기타">기타</a>
+        </div>
+        <div class="content">
+            <div class="top-bar">
+                <div class="search-bar">
+                    <form action="/search" method="get">
+                        <input type="text" name="query" placeholder="무엇을 검색하시겠습니까?">
+                        <button type="submit">
+                            <img src="{{ url_for('static', filename='search-icon.png') }}" alt="검색">
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <h1>검색 결과</h1>
+            <p class="search-record">검색어: {{ query }}</p>
+            <ul>
+                {% for result in results %}
+                <li>
+                    <h3>{{ result.itemName }}</h3>
+                    <p>제조사: {{ result.entpName }}</p>
+                    <p>카테고리: {{ result.category }}</p>
+                    <p>사용법: {{ result.usage }}</p>
+                    <p>주의사항: {{ result.cautions }}</p>
+                    <p>효과: {{ result.effects }}</p>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
